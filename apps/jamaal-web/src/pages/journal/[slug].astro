@@ -7,6 +7,7 @@ import type { JournalPageModel, SiteModel } from "../../lib/cms/models";
 import { loadJournalArticles } from "../../lib/cms/pages";
 import { articleSeo } from "../../lib/cms/seo";
 import { listTitle, metaLine } from "../../lib/journal";
+import { ctaHref } from "../../lib/nav";
 import type { Post } from "../../lib/journal";
 import "../../styles/components/journal-article.css";
 
@@ -71,7 +72,7 @@ const jsonLd = [
         <span class="cta-title">{post.ctaNote ? cta.shortTitle : cta.title}</span>
         <span class="cta-body">{post.ctaNote ?? cta.body}</span>
       </div>
-      <a class="cta-button" href="/#join">{cta.label}</a>
+      <a class="cta-button" href={ctaHref(STAGE, site.appStoreUrl)}>{cta.label}</a>
     </div>
 
     {
