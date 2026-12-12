@@ -21,11 +21,16 @@ export function navLinks(features: Features): NavLink[] {
   ];
 }
 
-/** The filled call to action in the nav always goes to the join section; its words (per stage) come from the site settings. */
-export const NAV_CTA_HREF = "/#join";
+/** Before launch the call to action goes to the join section; once launched it goes straight to the App Store. */
+export const JOIN_HREF = "/#join";
 
-export function navCta(buttons: Record<Stage, string>, stage: Stage): NavLink {
-  return { href: NAV_CTA_HREF, label: buttons[stage] };
+export function ctaHref(stage: Stage, appStoreUrl: string): string {
+  return stage === "launched" ? appStoreUrl : JOIN_HREF;
+}
+
+/** The filled call to action in the nav; its words (per stage) come from the site settings. */
+export function navCta(buttons: Record<Stage, string>, stage: Stage, appStoreUrl: string): NavLink {
+  return { href: ctaHref(stage, appStoreUrl), label: buttons[stage] };
 }
 
 export function footerLinks(features: Features, contactEmail: string): NavLink[] {

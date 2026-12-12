@@ -17,7 +17,7 @@ interface Props {
 
 const { site } = Astro.props;
 const links = navLinks(FEATURES);
-const cta = navCta(site.navButton, STAGE);
+const cta = navCta(site.navButton, STAGE, site.appStoreUrl);
 ---
 
 <header class="site-nav">
