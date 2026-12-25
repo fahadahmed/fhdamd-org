@@ -16,7 +16,7 @@ import {
   SkillGrid,
   Button,
 } from "@fhdamd/threads";
-import { getAboutPage, getSiteSettings, getEmployers, getClientWork, getExperience, getSkills } from "../lib/content";
+import { getAboutPage, getSiteSettings, getEmployers, getExperience, getSkills } from "../lib/content";
 import { titleToReact } from "../utils/titleToReact";
 import { LocationIcon, BriefcaseIcon, GithubIcon, ArrowRightIcon, LogoPlaceholder } from "../components";
 import "../styles/about.css";
@@ -26,7 +26,6 @@ const borderStyle = "border-top:1px solid var(--th-color-border-default)";
 const about = await getAboutPage();
 const settings = await getSiteSettings();
 const employerList = await getEmployers();
-const clientWorkList = await getClientWork();
 const experienceList = await getExperience();
 const skillList = await getSkills();
 
@@ -35,18 +34,12 @@ const skillList = await getSkills();
 // every such value must be precomputed here and passed as a plain variable.
 const heroHeading = titleToReact(about.heroHeading, { color: "var(--th-color-accent)" });
 const employersTitle = titleToReact("Organisations I've *worked with*");
-const clientWorkTitle = titleToReact("Client *work*");
 const stackTitle = titleToReact("Core *stack*");
 
 const locationIcon = createElement(LocationIcon);
 const briefcaseIcon = createElement(BriefcaseIcon);
 const githubIcon = createElement(GithubIcon);
 const arrowRightIcon = createElement(ArrowRightIcon);
-
-const clientWorkItems = clientWorkList.map((item) => ({
-  ...item,
-  titleNode: titleToReact(item.title),
-}));
 
 const employerItems = employerList.map((employer) => ({
   ...employer,
@@ -106,26 +99,6 @@ const employerItems = employerList.map((employer) => ({
             <LogoItem align="start" logo={employer.logoNode} label={employer.label} />
           ))}
         </LogoStrip>
-      </Section>
-    </Container>
-  </section>
-
-  <section style={borderStyle}>
-    <Container>
-      <Section size="md">
-        <SectionHeader title={clientWorkTitle} meta="EY · 2022–present" />
-        <div class="client-list">
-          {clientWorkItems.map((item) => (
-            <ClientWorkRow
-              client={item.client}
-              dateRange={item.dateRange}
-              title={item.titleNode}
-              description={item.description}
-              tags={item.tags}
-              value={item.value}
-            />
-          ))}
-        </div>
       </Section>
     </Container>
   </section>
