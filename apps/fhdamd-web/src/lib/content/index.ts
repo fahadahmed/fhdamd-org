@@ -18,7 +18,6 @@ import type {
   CaseStudiesPage,
   LabPage,
   Employer,
-  ClientWorkItem,
   ExperienceItem,
   SkillCategory,
 } from "../../content/types";
@@ -179,11 +178,6 @@ export async function getLabPage(): Promise<LabPage> {
 export async function getEmployers(): Promise<Employer[]> {
   const employers = (await getCollection("employers")).sort(byOrder);
   return employers.map((entry) => entry.data);
-}
-
-export async function getClientWork(): Promise<ClientWorkItem[]> {
-  const items = (await getCollection("clientWork")).sort(byOrder);
-  return items.map((entry) => entry.data);
 }
 
 export async function getExperience(): Promise<ExperienceItem[]> {

@@ -87,20 +87,6 @@ const employers = defineCollection({
   }),
 });
 
-const clientWork = defineCollection({
-  loader: file("./src/content/client-work.yaml"),
-  schema: z.object({
-    id: z.string(),
-    order: z.number(),
-    client: z.string(),
-    dateRange: z.string(),
-    title: z.string(),
-    description: z.string(),
-    tags: z.array(z.string()),
-    value: z.string().optional(),
-  }),
-});
-
 const experience = defineCollection({
   loader: file("./src/content/experience.yaml"),
   schema: z.object({
@@ -181,7 +167,6 @@ export const collections = {
   lab,
   caseStudies,
   employers,
-  clientWork,
   experience,
   skills,
   products,

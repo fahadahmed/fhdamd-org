@@ -229,16 +229,6 @@ export interface Employer {
   logo?: string;
 }
 
-export interface ClientWorkItem {
-  client: string;
-  dateRange: string;
-  /** Plain string; wrap a segment in *asterisks* for an <em> accent. */
-  title: string;
-  description: string;
-  tags: string[];
-  value?: string;
-}
-
 export interface ExperienceItem {
   company: string;
   period: string;
