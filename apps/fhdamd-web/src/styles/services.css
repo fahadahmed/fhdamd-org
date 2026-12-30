@@ -24,7 +24,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
 }
 
 .offer-card__title {
@@ -171,7 +171,7 @@
 
 .addon-card__list li::before {
   content: "–";
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
   flex-shrink: 0;
   font-size: 0.75rem;
   margin-top: 2px;
@@ -206,7 +206,7 @@
   font-style: italic;
   font-weight: 300;
   font-size: 1.5rem;
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
   line-height: 1;
 }
 

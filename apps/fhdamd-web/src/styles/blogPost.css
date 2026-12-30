@@ -66,11 +66,11 @@
 .post-byline__role {
   font-family: var(--th-font-mono);
   font-size: 0.6875rem;
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
 }
 
 .post-byline__sep {
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
 }
 
 .post-byline__item {
