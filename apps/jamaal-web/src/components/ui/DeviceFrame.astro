@@ -1,14 +1,15 @@
 ---
 /**
- * A screenshot in a device frame: iPhone, iPhone Duo, iPad, Mac, Apple Watch,
- * or a bare widget. The frame is sized by its container and scales with
- * container query units, so it needs no JavaScript or `zoom`. Images go through
- * Astro's image pipeline (AVIF and WebP, responsive widths, explicit size).
+ * A screenshot in a device frame: iPhone, iPhone Duo, iPad, Mac, Apple Watch, or a bare widget.
+ * The frame itself is the Threads `DeviceFrame` (bezel, radii, scaling with container query units);
+ * this wrapper keeps the callers' props and puts Astro's image pipeline inside it (AVIF and WebP,
+ * responsive widths, explicit size).
  */
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { cssVars } from "../../lib/cssVars";
-import { DEVICE_WIDTHS, deviceAspect, type DeviceType } from "../../lib/device";
+import { DeviceFrame as Frame } from "@fhdamd/threads";
+import type { DeviceType } from "@fhdamd/threads";
+import { DEVICE_WIDTHS } from "../../lib/device";
 import "../../styles/components/device-frame.css";
 
 interface Props {
@@ -37,37 +38,14 @@ interface Props {
 const { type, src, alt = "", bezel, aspect, position = "top", coming = false, comingLabel = "", sizes = "100vw", loading = "lazy", class: className } = Astro.props;
 const slotted = Astro.slots.has("default");
 if (!slotted && !src) throw new Error("DeviceFrame needs a src or slotted content");
-const ratio = deviceAspect(type, aspect);
-const widths = DEVICE_WIDTHS[type];
 ---
 
-<div class:list={["device", `device-${type}`, className]} style={cssVars({ "screen-ratio": ratio, bezel })}>
-  {coming && <span class="device-badge">{comingLabel}</span>}
+<Frame type={type} bezel={bezel} aspect={aspect} position={position} badge={coming ? comingLabel : undefined} className={[type === "mac" && "device-mac-room", className].filter(Boolean).join(" ") || undefined}>
   {
-    type === "widget" && src ? (
-      <Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={["avif", "webp"]} loading={loading} class="device-img" />
+    slotted ? (
+      <slot />
     ) : (
-      <div class="device-body">
-        <div class="device-screen">
-          {slotted ? (
-            <slot />
-          ) : (
-            src && (
-              <Picture
-                src={src}
-                alt={alt}
-                widths={widths}
-                sizes={sizes}
-                formats={["avif", "webp"]}
-                loading={loading}
-                class="device-img"
-                style={cssVars({ position })}
-              />
-            )
-          )}
-        </div>
-      </div>
+      src && <Picture src={src} alt={alt} widths={DEVICE_WIDTHS[type]} sizes={sizes} formats={["avif", "webp"]} loading={loading} />
     )
   }
-  {type === "mac" && <div class="device-mac-base" aria-hidden="true" />}
-</div>
+</Frame>
