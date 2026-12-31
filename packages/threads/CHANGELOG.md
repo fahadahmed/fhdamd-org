@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.0](https://github.com/fahadahmed/fhdamd-org/compare/threads-v2.1.0...threads-v2.2.0) (2026-12-31)
+
+
+### Features
+
+* **threads:** add ConsentBanner ([af431af](https://github.com/fahadahmed/fhdamd-org/commit/af431afe60d266bc4b7e9c3aa21f1267ac442133))
+* **threads:** add ConsentBanner ([#487](https://github.com/fahadahmed/fhdamd-org/issues/487)) ([cc4ebb7](https://github.com/fahadahmed/fhdamd-org/commit/cc4ebb70cc2280628dbe6f84d2cac38c47e8f31d))
+* **threads:** add DeviceFrame ([4af18c4](https://github.com/fahadahmed/fhdamd-org/commit/4af18c42801e98ce24ea151a187b04f627b3c19b))
+* **threads:** add DeviceFrame ([#487](https://github.com/fahadahmed/fhdamd-org/issues/487)) ([4a593c7](https://github.com/fahadahmed/fhdamd-org/commit/4a593c7adf25880cb5d2f6a58dd755b6abb84c0b))
+* **threads:** let SiteFooter items be actions as well as links ([1e957d5](https://github.com/fahadahmed/fhdamd-org/commit/1e957d5daa2eca559c7fb3d83360bcbc5cb1fb1d))
+* **threads:** let SiteFooter items be actions as well as links ([#487](https://github.com/fahadahmed/fhdamd-org/issues/487)) ([06e5a18](https://github.com/fahadahmed/fhdamd-org/commit/06e5a184219591e9d9b12e2d2336ec422df93fe0))
+* **threads:** ship per-component CSS so an app only loads the components it renders ([2f0f0cc](https://github.com/fahadahmed/fhdamd-org/commit/2f0f0cc1a0a0aa248bb4369aa8ed884cc51a94c9))
+* **threads:** ship per-component CSS so an app only loads the components it renders ([#467](https://github.com/fahadahmed/fhdamd-org/issues/467)) ([0f3837f](https://github.com/fahadahmed/fhdamd-org/commit/0f3837fb2660907a2b03e3d4d8e4a904e653aca3))
+
 ## [2.1.0](https://github.com/fahadahmed/fhdamd-org/compare/threads-v2.0.0...threads-v2.1.0) (2026-10-10)
 
 
