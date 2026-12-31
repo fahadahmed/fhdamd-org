@@ -120,8 +120,9 @@
 }
 
 /* Overrides Card's own flex column layout — inline style can't express the
-   mobile breakpoint below, so this needs to be a real class. */
-.svc-teaser {
+   mobile breakpoint below, so this needs to be a real class. The class is doubled so it
+   beats Card's own rule whichever stylesheet loads last (Threads loads its CSS per component). */
+.svc-teaser.svc-teaser {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: var(--th-space-10);
@@ -129,7 +130,7 @@
 }
 
 @media (max-width: 900px) {
-  .svc-teaser {
+  .svc-teaser.svc-teaser {
     grid-template-columns: 1fr;
   }
 }
