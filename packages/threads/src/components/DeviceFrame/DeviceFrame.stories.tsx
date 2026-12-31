@@ -70,20 +70,28 @@ export const Responsive: Story = {
   ),
 };
 
-/** A narrow frame must not overflow, even with a long badge. */
+/** On a narrow frame the badge stays on one line and hangs wider than the device, so it never covers the screen. */
 export const NarrowWithLongBadge: Story = {
-  args: { badge: "Coming in a later update" },
+  args: { type: "watch", children: screenFor("watch"), badge: "Coming in a later update" },
   decorators: [(Story) => <div style={{ inlineSize: 110, paddingBlockStart: 32 }}><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const badge = canvasElement.querySelector<HTMLElement>("[data-device] > span");
+    if (!badge) throw new Error("no badge");
+    const { height } = badge.getBoundingClientRect();
+    // One line of 12px text plus 14px of padding is about 26px; two lines would be about 38px.
+    if (height > 30) throw new Error(`the badge wrapped (${Math.round(height)}px tall)`);
+  },
 };
 
 // Browser check (runs in the Storybook test project): no frame may be wider than its container.
+// (A badge is deliberately excluded: it may hang wider than a narrow device.)
 export const NoOverflow: Story = {
   name: "No overflow at any width",
   render: () => (
     <div style={{ display: "grid", gap: 24, paddingBlockStart: 32 }}>
       {(["phone", "duo", "ipad", "mac", "watch", "widget"] as DeviceType[]).map((type) => (
         <div key={type} data-testid={`wrap-${type}`} style={{ inlineSize: 100, overflow: "visible" }}>
-          <DeviceFrame type={type} badge="Coming in a later update">
+          <DeviceFrame type={type}>
             {screenFor(type)}
           </DeviceFrame>
         </div>
