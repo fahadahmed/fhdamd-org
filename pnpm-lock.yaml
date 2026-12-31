@@ -51,8 +51,8 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
       '@fhdamd/threads':
-        specifier: ^2.1.0
-        version: 2.1.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: ^2.2.0
+        version: 2.2.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@sentry/astro':
         specifier: ^10.71.0
         version: 10.71.0(astro@7.1.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)(@types/node@26.1.1)(jiti@2.6.1)(rollup@4.60.4)(tsx@4.22.3)(yaml@2.9.0))(rollup@4.60.4)
@@ -1840,12 +1840,6 @@ packages:
 
   '@fhdamd/threads@0.4.0':
     resolution: {integrity: sha512-DeAVPkJl1qcHrlxhJ92boVgNISbRGWyCvOQfuZulbRetoenoJCl5AnuLEuHLliWRuRWnwdCs4uri4+rlpKldMw==}
-
-  '@fhdamd/threads@2.1.0':
-    resolution: {integrity: sha512-nW3Csxqvc1iidKGURh6/AzpGR0kZPMMPM5FtLSjLF+Mm/9Qd1CEd3Z3q9llkditx61EYUf6fmqaOxdyL/JbG2g==}
-    peerDependencies:
-      react: ^17.0.2 || ^18.0.0 || ^19.0.0
-      react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
 
   '@fhdamd/threads@2.2.0':
     resolution: {integrity: sha512-fGXps2LPAOpuy6e9sd3Jub2t5AtCPzYG7Hn1zKRMNRWVoVCr6yrPXeaWZPtyOP/aeMy2yHAXkypA/xTGD+Cd0w==}
@@ -11084,7 +11078,7 @@ snapshots:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
 
-  '@fhdamd/threads@2.1.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@fhdamd/threads@2.2.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)

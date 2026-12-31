@@ -23,4 +23,9 @@ export default defineConfig({
     }),
     sitemap(),
   ],
+
+  vite: {
+    // Threads' modules import their own CSS; let Vite process them instead of Node.
+    resolve: { noExternal: ['@fhdamd/threads'] },
+  },
 });
