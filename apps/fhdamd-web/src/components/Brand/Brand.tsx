@@ -6,10 +6,12 @@ const LOGO_PATHS = [
   "M39.5496 18.2388H64.2225C64.5928 18.2388 64.8931 18.5402 64.8931 18.912C64.8931 18.9776 64.8835 19.0429 64.8647 19.1057C64.7075 19.6313 64.2525 20.0117 63.7091 20.0718L39.5353 22.7475C38.367 22.8769 37.3155 22.0309 37.1866 20.858C37.1781 20.7802 37.1738 20.7021 37.1738 20.6238C37.1738 19.3066 38.2375 18.2388 39.5496 18.2388Z",
 ];
 
+export type BrandVariant = "ink" | "inverse";
+
 export interface LogoMarkProps {
   height?: number;
-  /** "ink" — solid, for light backgrounds. "faint" — low-opacity, for the dark footer. */
-  variant?: "ink" | "faint";
+  /** "ink" — follows the page text colour. "inverse" — for the dark footer (the Threads deep surface). */
+  variant?: BrandVariant;
 }
 
 export function LogoMark({ height = 28, variant = "ink" }: LogoMarkProps) {
@@ -21,7 +23,7 @@ export function LogoMark({ height = 28, variant = "ink" }: LogoMarkProps) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       height={height}
-      style={{ width: "auto", fill: "currentColor", opacity: variant === "faint" ? 0.32 : 1 }}
+      style={{ width: "auto", fill: "currentColor", color: variant === "inverse" ? "var(--th-on-deep)" : undefined }}
     >
       {LOGO_PATHS.map((d) => (
         <path key={d} fillRule="evenodd" clipRule="evenodd" d={d} />
@@ -30,9 +32,17 @@ export function LogoMark({ height = 28, variant = "ink" }: LogoMarkProps) {
   );
 }
 
-export function BrandWordmark({ variant = "ink" }: { variant?: "ink" | "faint" }) {
+export function BrandWordmark({ variant = "ink" }: { variant?: BrandVariant }) {
+  const inverse = variant === "inverse";
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--th-color-text-1)" }}>
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 10,
+        color: inverse ? "var(--th-on-deep)" : "var(--th-color-text-1)",
+      }}
+    >
       <LogoMark variant={variant} />
       <span
         style={{
@@ -40,7 +50,7 @@ export function BrandWordmark({ variant = "ink" }: { variant?: "ink" | "faint" }
           fontSize: "0.6875rem",
           letterSpacing: "0.16em",
           textTransform: "uppercase",
-          color: "var(--th-color-text-3)",
+          color: inverse ? "var(--th-on-deep-2)" : "var(--th-color-text-3)",
         }}
       >
         fhdamd
