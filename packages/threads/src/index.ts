@@ -149,6 +149,8 @@ export { Callout } from "./components/Callout/Callout";
 export type { CalloutProps, CalloutVariant } from "./components/Callout/Callout";
 
 export { Banner } from "./components/Banner/Banner";
+export { DeviceFrame, deviceAspect, DEVICE_ASPECT } from "./components/DeviceFrame/DeviceFrame";
+export type { DeviceFrameProps, DeviceType } from "./components/DeviceFrame/DeviceFrame";
 export type { BannerProps, BannerVariant } from "./components/Banner/Banner";
 export { ConsentBanner } from "./components/ConsentBanner/ConsentBanner";
 export type { ConsentBannerProps, ConsentAction } from "./components/ConsentBanner/ConsentBanner";
