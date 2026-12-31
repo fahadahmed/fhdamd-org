@@ -19,9 +19,13 @@ Import the design tokens and component styles once at your app root:
 
 ```ts
 import '@fhdamd/threads/tokens';
-import '@fhdamd/threads/styles';
 import '@fhdamd/threads/base'; // optional: reset, body, link styles and .th-* role classes
 ```
+
+**Component CSS loads with the component.** Each component imports its own CSS, so a page only carries the styles of the components it renders (jamaal-web went from about 130 KB to 51 KB of CSS on its home page). Nothing to import for components. Two things your bundler must do:
+
+- It has to process CSS imports from `node_modules`. Vite does. In Astro, keep Threads out of the server-side externals, or Node will try to load a `.css` file: `vite: { resolve: { noExternal: ['@fhdamd/threads'] } }` in `astro.config.mjs` (Astro 7; `vite.ssr.noExternal` on earlier versions).
+- Don't also import `@fhdamd/threads/styles` — that is the whole 87 KB stylesheet, and it would put every component's CSS back on every page. It remains for apps that can't process CSS imports (and for `require`).
 
 Fonts are not bundled. Add the Google Fonts link to your layout (do not `@import` it from CSS, which blocks rendering):
 
@@ -58,7 +62,7 @@ export function MyPage() {
 |------|----------|
 | `@fhdamd/threads` | All components and hooks |
 | `@fhdamd/threads/tokens` | CSS custom property tokens (import once at root) |
-| `@fhdamd/threads/styles` | Component styles (import once at root) |
+| `@fhdamd/threads/styles` | Every component's CSS in one file. Only needed when your bundler can't process the CSS each component imports (see Usage) |
 | `@fhdamd/threads/base` | Optional global reset, `body`, link styles and `.th-*` role classes |
 
 ## Design principles
