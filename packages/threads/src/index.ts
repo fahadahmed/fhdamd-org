@@ -150,6 +150,8 @@ export type { CalloutProps, CalloutVariant } from "./components/Callout/Callout"
 
 export { Banner } from "./components/Banner/Banner";
 export type { BannerProps, BannerVariant } from "./components/Banner/Banner";
+export { ConsentBanner } from "./components/ConsentBanner/ConsentBanner";
+export type { ConsentBannerProps, ConsentAction } from "./components/ConsentBanner/ConsentBanner";
 
 export { ToastStack, useToast } from "./components/Toast/Toast";
 export type { ToastItem, ToastStackProps, ToastVariant } from "./components/Toast/Toast";
