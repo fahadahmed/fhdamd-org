@@ -4,23 +4,26 @@
  * nothing is loaded or set until Accept. Shown only when this build has a
  * measurement ID. The logic is in lib/consentBanner.ts.
  */
+import { ConsentBanner } from "@fhdamd/threads";
 import { ANALYTICS_AVAILABLE } from "../../lib/analytics";
-import "../../styles/components/consent-banner.css";
 ---
 
 {
   ANALYTICS_AVAILABLE && (
-    <section id="consent-banner" class="consent" aria-labelledby="consent-title" hidden>
-      <h2 id="consent-title">Cookies on this site</h2>
+    <ConsentBanner
+      id="consent-banner"
+      title="Cookies on this site"
+      hidden
+      actions={[
+        { label: "Decline", "data-consent": "decline" },
+        { label: "Accept", "data-consent": "accept" },
+      ]}
+    >
       <p>
         We use Google Analytics to count visits to this website. It sets cookies, so it only runs if you accept. The
         Jamaal app collects no analytics. <a href="/privacy#this-website">Details</a>
       </p>
-      <div class="actions">
-        <button type="button" data-consent="decline">Decline</button>
-        <button type="button" data-consent="accept">Accept</button>
-      </div>
-    </section>
+    </ConsentBanner>
   )
 }
 
