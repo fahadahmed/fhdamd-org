@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.1](https://github.com/fahadahmed/fhdamd-org/compare/threads-v2.2.0...threads-v2.2.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **threads:** keep the DeviceFrame badge on one line ([52e2a66](https://github.com/fahadahmed/fhdamd-org/commit/52e2a6632061d0b0697156c3251ac359864b5072))
+* **threads:** keep the DeviceFrame badge on one line ([#502](https://github.com/fahadahmed/fhdamd-org/issues/502)) ([08c9e32](https://github.com/fahadahmed/fhdamd-org/commit/08c9e32a46c2658ca43d3f3a888779703375d955))
+
 ## [2.2.0](https://github.com/fahadahmed/fhdamd-org/compare/threads-v2.1.0...threads-v2.2.0) (2026-12-31)
 
 
