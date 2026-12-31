@@ -38,7 +38,7 @@ export function TransferWizard() {
                 Back
               </Button>
             )}
-            <Button type="submit" variant="solid-ink">
+            <Button type="submit" variant="solid-terra">
               {stepIndex === activeSteps.length - 1 ? "Submit" : "Next"}
             </Button>
           </Cluster>

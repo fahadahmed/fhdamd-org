@@ -9,7 +9,7 @@ export interface FooterProps {
 export default function Footer({ copyright }: FooterProps) {
   return (
     <SiteFooter
-      brand={<BrandWordmark variant="faint" />}
+      brand={<BrandWordmark variant="inverse" />}
       links={NAV_LINKS}
       copyright={copyright}
     />

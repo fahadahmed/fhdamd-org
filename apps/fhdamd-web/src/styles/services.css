@@ -24,7 +24,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
 }
 
 .offer-card__title {
@@ -171,7 +171,7 @@
 
 .addon-card__list li::before {
   content: "–";
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
   flex-shrink: 0;
   font-size: 0.75rem;
   margin-top: 2px;
@@ -185,7 +185,7 @@
 
 .fw-phase {
   display: grid;
-  grid-template-columns: 56px 200px 1fr;
+  grid-template-columns: 56px 264px 1fr;
   align-items: stretch;
   border-top: 1px solid var(--th-color-border-subtle);
 }
@@ -206,13 +206,19 @@
   font-style: italic;
   font-weight: 300;
   font-size: 1.5rem;
-  color: var(--th-color-text-4);
+  color: var(--th-color-text-3);
   line-height: 1;
 }
 
 .fw-phase__left {
   padding: var(--th-space-6) var(--th-space-6) var(--th-space-6) 0;
   border-right: 1px solid var(--th-color-border-subtle);
+}
+
+/* Threads badges are nowrap mono labels; if a long one still doesn't fit, wrap it inside the column. */
+.fw-phase__left > span {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .fw-phase__name {

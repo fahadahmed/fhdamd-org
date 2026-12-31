@@ -129,7 +129,7 @@ export function ContactForm({ formNote, interestOptions, timelineOptions }: Cont
 
         <Button
           type="submit"
-          variant="solid-ink"
+          variant="solid-terra"
           icon={<ArrowRightIcon />}
           style={{ alignSelf: "flex-start" }}
           disabled={status === "submitting"}
