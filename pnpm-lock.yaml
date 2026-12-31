@@ -152,8 +152,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1(@types/node@26.1.1)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(esbuild@0.28.0)(jiti@2.6.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tsx@4.22.3)(yaml@2.9.0)
       '@fhdamd/threads':
-        specifier: ^2.1.0
-        version: 2.1.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^2.2.0
+        version: 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@sentry/browser':
         specifier: ^11.6.0
         version: 11.6.0
@@ -1843,6 +1843,12 @@ packages:
 
   '@fhdamd/threads@2.1.0':
     resolution: {integrity: sha512-nW3Csxqvc1iidKGURh6/AzpGR0kZPMMPM5FtLSjLF+Mm/9Qd1CEd3Z3q9llkditx61EYUf6fmqaOxdyL/JbG2g==}
+    peerDependencies:
+      react: ^17.0.2 || ^18.0.0 || ^19.0.0
+      react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
+
+  '@fhdamd/threads@2.2.0':
+    resolution: {integrity: sha512-fGXps2LPAOpuy6e9sd3Jub2t5AtCPzYG7Hn1zKRMNRWVoVCr6yrPXeaWZPtyOP/aeMy2yHAXkypA/xTGD+Cd0w==}
     peerDependencies:
       react: ^17.0.2 || ^18.0.0 || ^19.0.0
       react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
@@ -6182,6 +6188,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -11082,7 +11089,7 @@ snapshots:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
-  '@fhdamd/threads@2.1.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@fhdamd/threads@2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
