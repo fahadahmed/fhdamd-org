@@ -83,7 +83,8 @@
 /* ─── PRICING NOTE ───────────────────────────────────────────────────────── */
 /* Card's own layout is a flex column — this needs a row on desktop that
    collapses to a column on mobile, which inline style can't express. */
-.pricing-note {
+/* Doubled class: beats Card's own rule whichever stylesheet loads last. */
+.pricing-note.pricing-note {
   display: flex;
   flex-direction: row;
   gap: var(--th-space-5);
@@ -93,7 +94,7 @@
 }
 
 @media (max-width: 600px) {
-  .pricing-note {
+  .pricing-note.pricing-note {
     flex-direction: column;
   }
 }
