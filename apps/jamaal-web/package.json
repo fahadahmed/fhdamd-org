@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^6.0.1",
-    "@fhdamd/threads": "^2.1.0",
+    "@fhdamd/threads": "^2.2.0",
     "@sentry/browser": "^11.6.0",
     "astro": "^7.1.1",
     "react": "^19.2.0",
