@@ -1,0 +1,125 @@
+/* Hardware colours do not change with the theme, so the bezels are literal. */
+.device {
+  --th-device-bezel: #0b1418;
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.body {
+  background: var(--th-device-bezel);
+  box-shadow: 0 40px 80px -40px rgb(6 32 46 / 0.55);
+}
+
+.screen {
+  overflow: hidden;
+  aspect-ratio: var(--th-device-ratio);
+  position: relative;
+}
+
+/* The app's <img> or <picture> fills the screen. */
+.screen picture,
+.screen astro-slot {
+  display: contents;
+}
+
+.screen img,
+.widgetImage img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--th-device-position, 50% 50%);
+}
+
+/* ─── PHONE ──────────────────────────────────────────────────────────────── */
+.phone .body {
+  padding: max(5px, 2.6cqw);
+  border-radius: 16cqw;
+}
+.phone .screen {
+  border-radius: calc(16cqw - max(5px, 2.6cqw));
+}
+
+/* ─── PHONE, OPEN (a foldable) ───────────────────────────────────────────── */
+.duo .body {
+  padding: 6px;
+  box-shadow: 0 30px 60px -30px rgb(6 32 46 / 0.5);
+  border-radius: 11cqw;
+}
+.duo .screen {
+  border-radius: calc(11cqw - 6px);
+}
+
+/* ─── TABLET ─────────────────────────────────────────────────────────────── */
+.ipad .body {
+  padding: 2.2cqw;
+  border-radius: 5cqw;
+}
+.ipad .screen {
+  border-radius: calc(5cqw - 2.2cqw);
+}
+
+/* ─── WATCH ──────────────────────────────────────────────────────────────── */
+.watch {
+  --th-device-bezel: #1c2226;
+}
+.watch .body {
+  padding: 5cqw;
+  border-radius: 28cqw;
+}
+.watch .screen {
+  border-radius: calc(28cqw - 5cqw);
+}
+
+/* ─── LAPTOP ─────────────────────────────────────────────────────────────── */
+/* The base is wider than the screen (5% each side). Reserve that room inside the frame, so a
+   full-width laptop never pushes past its container and scrolls the page sideways. */
+.mac {
+  padding-inline: 4.545%;
+}
+.mac .body {
+  padding: 1.7cqw 1.7cqw 2.6cqw;
+  border-radius: 3cqw;
+  box-shadow: 0 40px 80px -40px rgb(6 32 46 / 0.5);
+}
+.mac .screen {
+  border-radius: 1.1cqw;
+}
+.macBase {
+  block-size: 2.2cqw;
+  margin-inline: -5%;
+  background: linear-gradient(#d4dde1, #aebbc2);
+  border-radius: 0 0 2.2cqw 2.2cqw;
+}
+
+/* ─── WIDGET (no device, just the rounded image) ─────────────────────────── */
+.widgetImage img {
+  block-size: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -24px rgb(6 32 46 / 0.55);
+}
+
+/* ─── BADGE ──────────────────────────────────────────────────────────────── */
+/* Wraps inside the frame instead of overflowing it when the frame is narrow. */
+.badge {
+  position: absolute;
+  inset-block-start: -16px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: 7px 12px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-deep);
+  color: var(--th-on-deep);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--th-on-deep) 20%, transparent);
+  font: 500 var(--th-label-size) / 1.3 var(--th-font-mono);
+  letter-spacing: var(--th-label-tracking);
+  text-align: center;
+  text-transform: uppercase;
+}
