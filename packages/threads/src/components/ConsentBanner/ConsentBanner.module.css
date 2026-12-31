@@ -1,0 +1,66 @@
+/* Fixed, so showing it never moves the page (no layout shift). */
+.banner {
+  position: fixed;
+  inset-inline: var(--th-space-4);
+  inset-block-end: max(var(--th-space-4), env(safe-area-inset-bottom));
+  z-index: 300;
+  box-sizing: border-box;
+  max-inline-size: 640px;
+  /* Never taller than the screen: on a short landscape phone the panel scrolls instead of covering the page. */
+  max-block-size: calc(100dvh - var(--th-space-8));
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: var(--th-space-5);
+  border-radius: var(--th-radius-card);
+  /* --th-card is translucent in dark mode; this floats over content, so it must be opaque. */
+  background: var(--th-selected);
+  border: 1px solid var(--th-line-2);
+  box-shadow: var(--th-shadow-lift);
+  color: var(--th-ink);
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.title {
+  margin: 0 0 var(--th-space-2);
+  font-family: var(--th-font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.body {
+  margin: 0 0 var(--th-space-4);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--th-ink-2);
+}
+
+.body p {
+  margin: 0;
+}
+
+.body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body a:focus-visible {
+  outline: 2px solid var(--th-terra);
+  outline-offset: 2px;
+}
+
+/* Buttons share the row and wrap onto their own lines on a narrow screen. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--th-space-3);
+}
+
+.action {
+  flex: 1 1 140px;
+  justify-content: center;
+}
