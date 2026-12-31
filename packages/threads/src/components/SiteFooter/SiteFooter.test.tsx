@@ -58,3 +58,25 @@ describe("SiteFooter — rendering", () => {
     expect(container.firstChild).toHaveClass("custom");
   });
 });
+
+describe("SiteFooter — action items", () => {
+  it("renders an item with no href as a button and calls onClick", async () => {
+    const onClick = vi.fn();
+    render(<SiteFooter links={[{ label: "Cookie settings", onClick }]} />);
+    const button = screen.getByRole("button", { name: "Cookie settings" });
+    expect(button).toHaveAttribute("type", "button");
+    button.click();
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps rendering items with an href as links", () => {
+    render(<SiteFooter links={[{ label: "Privacy", href: "/privacy" }]} />);
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("renders actions in the column layout too", () => {
+    render(<SiteFooter columns={[{ title: "Legal", links: [{ label: "Cookie settings", onClick: () => {} }] }]} />);
+    expect(screen.getByRole("button", { name: "Cookie settings" })).toBeInTheDocument();
+  });
+});

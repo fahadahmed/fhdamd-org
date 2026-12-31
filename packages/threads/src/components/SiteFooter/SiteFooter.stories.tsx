@@ -64,6 +64,18 @@ export const Simple: Story = {
   },
 };
 
+export const WithAction: Story = {
+  name: "Simple layout, with an action (Cookie settings)",
+  args: {
+    links: [
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
+      { label: "Cookie settings", onClick: () => {} },
+    ],
+    copyright: "© 2026 Acme",
+  },
+};
+
 export const SimpleMinimal: Story = {
   name: "Simple layout — wordmark only",
   args: { links: [] },
