@@ -3,8 +3,11 @@ import { Container } from "../Container/Container";
 import styles from "./SiteFooter.module.css";
 
 export interface FooterLink {
-  href: string;
   label: string;
+  /** Renders a link. Leave it out (and give `onClick`) for an action such as "Cookie settings". */
+  href?: string;
+  /** With no `href` this renders a `<button type="button">` that looks like the links. */
+  onClick?: () => void;
 }
 
 export interface FooterColumn {
@@ -26,6 +29,21 @@ export interface SiteFooterProps extends HTMLAttributes<HTMLElement> {
 }
 
 /* ── Component ───────────────────────────────────────────────────────────── */
+
+function FooterItem({ href, label, onClick }: FooterLink) {
+  if (href === undefined) {
+    return (
+      <button type="button" className={styles.link} onClick={onClick}>
+        {label}
+      </button>
+    );
+  }
+  return (
+    <a href={href} className={styles.link} onClick={onClick}>
+      {label}
+    </a>
+  );
+}
 
 export function SiteFooter({
   brand,
@@ -63,9 +81,9 @@ export function SiteFooter({
                     <div key={col.title} className={styles.column}>
                       <div className={styles.columnTitle}>{col.title}</div>
                       <ul className={styles.columnLinks}>
-                        {col.links.map(({ href, label }) => (
-                          <li key={href}>
-                            <a href={href} className={styles.link}>{label}</a>
+                        {col.links.map((link) => (
+                          <li key={link.href ?? link.label}>
+                            <FooterItem {...link} />
                           </li>
                         ))}
                       </ul>
@@ -88,9 +106,9 @@ export function SiteFooter({
               {links.length > 0 && (
                 <nav aria-label="Footer navigation" className={styles.nav}>
                   <ul className={styles.linkList}>
-                    {links.map(({ href, label }) => (
-                      <li key={href}>
-                        <a href={href} className={styles.link}>{label}</a>
+                    {links.map((link) => (
+                      <li key={link.href ?? link.label}>
+                        <FooterItem {...link} />
                       </li>
                     ))}
                   </ul>

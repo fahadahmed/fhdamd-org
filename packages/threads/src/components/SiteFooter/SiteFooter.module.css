@@ -67,6 +67,14 @@
 }
 
 .link {
+  /* A 44px target for touch; the same rule styles the <button> form. */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   font-family: var(--th-font-mono);
   font-size: var(--th-label-size);
   letter-spacing: var(--th-label-tracking);
